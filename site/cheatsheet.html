@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical drawing cheat sheet</title>
+<meta name="description" content="A one-page A4 cheat sheet for technical drawing on paper: routine, views, line types, sections, measuring and dimensions.">
+<link rel="stylesheet" href="style.css">
+<style>
+.cheat{padding:16px}
+.cheat .site{max-width:210mm;margin:0 auto 12px}
+.a4{width:210mm;max-width:100%;min-height:297mm;margin:0 auto;padding:10mm;background:#fff;color:#111;border:1px solid var(--ink);font-size:9pt;line-height:1.35;--bg:#fff;--ink:#111;--muted:#555;--red:#cf2a1f;--grid:#cfdfe6;--f1:#f2f5f6;--f2:#dfe6ea;--f3:#c6d0d6;color-scheme:light}
+.a4 h1{font-size:20pt;margin:0 0 2mm}
+.a4 h2{font-size:12pt;margin:0 0 1.5mm;padding-bottom:1mm;border-bottom:1.5px solid #111}
+.a4 .grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}
+.a4 section{break-inside:avoid}
+.a4 ol,.a4 ul{margin:0;padding-left:4.5mm}
+.a4 li{margin:0 0 .6mm;max-width:none}
+.a4 p{margin:0 0 1mm;max-width:none}
+.a4 svg{display:block;width:100%;height:auto}
+.a4 .lt{list-style:none;padding:0;display:grid;gap:.8mm}
+.a4 .lt li{display:grid;grid-template-columns:22mm 1fr;gap:2mm;align-items:center}
+.a4 .lt svg{width:22mm;height:3.2mm}
+.a4 b{font-weight:600}
+.a4 .wide{grid-column:1/-1}
+.a4 .foot{margin-top:3mm;color:#555;font-size:8pt}
+@media print{
+ .cheat{padding:0}
+ .a4{border:0;padding:0;min-height:0;width:auto}
+}
+</style>
+</head>
+<body class="cheat">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="hA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#111" stroke-width=".8"/></pattern>
+  <pattern id="hB" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#111" stroke-width=".7"/></pattern>
+  <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z" fill="#cf2a1f"/></marker>
+ </defs>
+</svg>
+
+<div class="site noprint"><a href="index.html">Guide</a><a href="practice.html">Practice</a><button type="button" class="btn primary" data-print>Print (A4, one page)</button></div>
+
+<article class="a4">
+ <h1>Technical drawing cheat sheet</h1>
+ <div class="grid">
+  <section>
+   <h2>The routine</h2>
+   <ol>
+    <li><b>List the parts</b> in words before drawing.</li>
+    <li><b>Pick the front view:</b> most characteristic shape, fewest hidden edges.</li>
+    <li><b>Measure the overall box:</b> L × W × H.</li>
+    <li><b>Lay out views lightly,</b> aligned, 2 cm apart.</li>
+    <li><b>Feature by feature across all views,</b> never view by view.</li>
+    <li><b>Big to small:</b> body, steps, holes, rounds last.</li>
+    <li><b>Hidden edges and centre lines.</b></li>
+    <li><b>Darken outlines.</b></li>
+    <li><b>Dimension and notes.</b></li>
+    <li><b>Title block, then check.</b></li>
+   </ol>
+  </section>
+  <section>
+   <h2>Seeing parts</h2>
+   <p>Box it → main body → cut away → add on. Building blocks: box, cylinder, cone, sphere, ring. Features are verbs: drill, cut, step, round, chamfer.</p>
+   <h2 style="margin-top:2.5mm">Views (third-angle)</h2>
+   <svg viewBox="0 0 300 120" role="img" aria-label="Third-angle layout: top view above front view, right side view to the right, with the projection symbol.">
+    <g fill="none" stroke="#111" stroke-width="1.5">
+     <rect x="10" y="6" width="80" height="40"/><rect x="10" y="56" width="80" height="40"/><rect x="100" y="56" width="60" height="40"/>
+     <path d="M90 46L100 56" stroke="#999" stroke-dasharray="3 3"/>
+     <circle cx="200" cy="76" r="14"/><circle cx="200" cy="76" r="7"/><path d="M222 69L250 62V90L222 83Z"/>
+    </g>
+    <g font-size="13" text-anchor="middle" fill="#111"><text x="50" y="31">Top</text><text x="50" y="81">Front</text><text x="130" y="81">Right</text></g>
+    <text x="10" y="114" font-size="12" fill="#555">Width up, height across, depth via 45°.</text>
+   </svg>
+  </section>
+  <section>
+   <h2>Line types</h2>
+   <ul class="lt">
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="#111" stroke-width="3"/></svg>Visible outline: thick</li>
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="#111" stroke-width="1.5" stroke-dasharray="8 4"/></svg>Hidden edge: thin dashes 3/1 mm</li>
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="#111" stroke-width="1.2" stroke-dasharray="18 3 3 3"/></svg>Centre line: long-short chain</li>
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="#999" stroke-width="1"/></svg>Construction: very light</li>
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="#cf2a1f" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/></svg>Dimension: thin, arrows</li>
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><rect x="2" y="1" width="86" height="10" fill="url(#hA)" stroke="#111"/></svg>Hatching: 45°, 2–3 mm apart</li>
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M10 6H80" stroke="#111" stroke-width="1.2" stroke-dasharray="18 3 3 3"/><path d="M2 6H12M78 6H88" stroke="#111" stroke-width="3"/></svg>Cutting plane: chain, thick ends</li>
+    <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6C12 0 18 12 28 6S44 0 54 6S70 12 80 6S86 3 88 4" fill="none" stroke="#111" stroke-width="1.2"/></svg>Break line: freehand wavy</li>
+   </ul>
+  </section>
+  <section>
+   <h2>Hidden things</h2>
+   <svg viewBox="0 0 300 70" role="img" aria-label="A tube with a rod inside, drawn as a lengthwise section and as a cross-section.">
+    <g fill="none" stroke="#111">
+     <rect x="10" y="10" width="160" height="10" fill="url(#hA)" stroke="none"/><rect x="10" y="50" width="160" height="10" fill="url(#hA)" stroke="none"/>
+     <rect x="35" y="26" width="110" height="18" fill="url(#hB)" stroke-width="1.2"/>
+     <path d="M10 20H170M10 50H170" stroke-width="1.2"/><rect x="10" y="10" width="160" height="50" stroke-width="2"/>
+     <circle cx="240" cy="35" r="25" fill="url(#hA)" stroke-width="2"/><circle cx="240" cy="35" r="15" fill="#fff" stroke-width="1.2"/><circle cx="240" cy="35" r="9" fill="url(#hB)" stroke-width="1.2"/>
+    </g>
+   </svg>
+   <ul>
+    <li>One hidden layer: dashed lines. More: a <b>section</b>.</li>
+    <li>Cross-section A–A for profiles, broken-out section for "where along it", detail view at 2:1 for small areas.</li>
+    <li>One part, one hatch. Touching parts: different direction. Too thin: solid black. Never hatch empty space.</li>
+   </ul>
+  </section>
+  <section>
+   <h2>Measuring</h2>
+   <ul>
+    <li><b>Overall first,</b> then features.</li>
+    <li><b>One datum:</b> measure every position from the same edge.</li>
+    <li><b>Write on the sketch</b> where it belongs, immediately.</li>
+    <li><b>Measure twice,</b> from the other side.</li>
+    <li><b>Round to what matters;</b> ≈ for soft or uncertain.</li>
+    <li>Diameters: rock the caliper, take the largest. Hole position: edge to near side + half Ø.</li>
+    <li>Soft cord: 10 wraps ÷ 10. Circumference: paper strip, Ø = C ÷ 3.14.</li>
+    <li>Hidden insides: <b>record while building.</b></li>
+   </ul>
+  </section>
+  <section>
+   <h2>Dimensions</h2>
+   <ul>
+    <li>Units once, in the title block.</li>
+    <li>Each size exactly once, where the feature shows its true shape.</li>
+    <li>Holes located by centres, from the datum.</li>
+    <li>Extension lines: 1 mm gap, 2 mm past. First row 10 mm out, then 7 mm.</li>
+    <li>Small dimensions inside, big outside: no crossing lines.</li>
+    <li>Ø diameter · R radius · 2× repeats · ≈ approximate.</li>
+    <li>Never dimension hidden lines: section it.</li>
+   </ul>
+  </section>
+  <section class="wide">
+   <h2>Is it done?</h2>
+   <p>Could someone rebuild it from the sheet alone? · Every feature in true shape somewhere, located in two directions? · Inside clear? · Every size once, overall L × W × H? · Title block: name, units, scale, date, projection symbol? · Notes: material, what's inside, how it comes apart?</p>
+  </section>
+ </div>
+</article>
+<script>{for(const button of document.querySelectorAll("[data-print]"))button.addEventListener("click",()=>window.print())}</script>
+</body>
+</html>

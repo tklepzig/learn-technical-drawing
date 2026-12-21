@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical drawing practice</title>
+<meta name="description" content="Seventeen technical drawing exercises on paper, from straight lines to sections and real objects, with solutions and progress tracking.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="practice">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="hA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width=".8"/></pattern>
+  <pattern id="hB" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="3" stroke="currentColor" stroke-width=".7"/></pattern>
+  <pattern id="weave" x="95" y="75" width="20" height="60" patternUnits="userSpaceOnUse"><path d="M1 4C12 4 17 14 17 30M19 56C8 56 3 46 3 30" fill="none" stroke="currentColor" stroke-width="1"/></pattern>
+  <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z" fill="var(--red)"/></marker>
+  <marker id="ak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor"/></marker>
+  <clipPath id="brk"><path d="M282 75C274 88 290 96 281 105S287 124 280 135L420 135C428 124 412 114 421 105S414 86 422 75Z"/></clipPath>
+ </defs>
+</svg>
+
+<header class="topbar">
+ <button type="button" class="btn menu" id="menu" aria-expanded="false" aria-controls="sidebar">Exercises</button>
+ <h1>Technical drawing <span>practice</span></h1>
+ <div class="site"><a href="index.html">Guide</a><a href="cheatsheet.html">Cheat sheet</a></div>
+</header>
+
+<div class="layout">
+ <aside class="side noprint" aria-label="Exercises">
+  <div id="progress" class="progress"></div>
+  <nav id="sidebar"></nav>
+ </aside>
+ <main id="content" class="content" tabindex="-1"></main>
+</div>
+
+<footer class="reference noprint">
+ <h2>Line types at a glance</h2>
+ <ul>
+  <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="currentColor" stroke-width="3"/></svg>Visible</li>
+  <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 4"/></svg>Hidden</li>
+  <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="currentColor" stroke-width="1.2" stroke-dasharray="18 3 3 3"/></svg>Centre</li>
+  <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M2 6H88" stroke="var(--red)" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/></svg>Dimension</li>
+  <li><svg viewBox="0 0 90 12" aria-hidden="true"><rect x="2" y="1" width="86" height="10" fill="url(#hA)" stroke="currentColor"/></svg>Section</li>
+  <li><svg viewBox="0 0 90 12" aria-hidden="true"><path d="M10 6H80" stroke="currentColor" stroke-width="1.2" stroke-dasharray="18 3 3 3"/><path d="M2 6H12M78 6H88" stroke="currentColor" stroke-width="3"/></svg>Cutting plane</li>
+ </ul>
+ <p>Arrow keys move between exercises. Progress is saved in this browser only.</p>
+</footer>
+
+<script src="exercises.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>
