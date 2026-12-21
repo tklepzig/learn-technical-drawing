@@ -262,8 +262,9 @@
   </div>
   <div>
    <h3>Pick one layout and draw its symbol</h3>
-   <p>There are two conventions for where the views go. <strong>Third-angle</strong> (used above): each view sits on the side you looked from, top view above, right view on the right. <strong>First-angle</strong>, used on European and DIN drawings: it's mirrored, top view below, the view from the left on the right.</p>
-   <p>Use third-angle for your own drawings: you never have to flip anything in your head while you're still learning to see. Switch to first-angle if you start exchanging drawings with workshops in Europe. Either way, draw the symbol in the title block so a reader knows.</p>
+   <p>There are two conventions for where the views go. <strong>Third-angle</strong>, the more intuitive one: each view sits on the side you looked from, top view above, right view on the right. <strong>First-angle</strong>, used on European and DIN drawings: the object sits between you and the paper and each view is projected through it, like a torch casting a shadow on the wall behind. So every view lands on the opposite side: top view below, the view from the left on the right.</p>
+   <p>The views themselves look identical; only their places on the sheet differ. Read a first-angle drawing as third-angle and features seem to sit on the wrong side. Mnemonic: third-angle puts the view where you stand, first-angle where the shadow falls.</p>
+   <p>Third-angle is more intuitive because you never have to flip anything in your head, which is why this guide draws in it. First-angle is what you’ll meet on European and DIN drawings. Either way, draw the symbol in the title block so a reader knows.</p>
   </div>
  </div>
  <div class="paper">
@@ -312,26 +313,33 @@
  </div>
  <figure>
   <div class="scroll">
-  <svg viewBox="0 0 760 180" role="img" aria-label="Layout of views in third-angle and first-angle projection, each with its standard projection symbol.">
+  <svg viewBox="0 0 760 195" role="img" aria-label="All six views in third-angle and first-angle projection: in third-angle each view sits on the side it was seen from, in first-angle on the opposite side. Each layout has its projection symbol.">
    <g fill="none" stroke="currentColor" stroke-width="1.5">
-    <rect x="60" y="14" width="80" height="40"/><rect x="60" y="64" width="80" height="40"/><rect x="150" y="64" width="80" height="40"/>
-    <circle cx="282" cy="84" r="14"/><circle cx="282" cy="84" r="7"/><path d="M304 77L332 70V98L304 91Z"/>
-    <rect x="450" y="14" width="80" height="40"/><rect x="450" y="64" width="80" height="40"/><rect x="540" y="14" width="80" height="40"/>
-    <path d="M660 77L688 70V98L660 91Z"/><circle cx="714" cy="84" r="14"/><circle cx="714" cy="84" r="7"/>
-   </g>
-   <g fill="currentColor" font-size="14" text-anchor="middle">
-    <text x="100" y="39">Top</text><text x="100" y="89">Front</text><text x="190" y="89">Right</text>
-    <text x="490" y="39">Front</text><text x="490" y="89">Top</text><text x="580" y="39">Left</text>
+    <rect x="96" y="14" width="60" height="32"/><text x="126" y="35" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Top</text><rect x="30" y="54" width="60" height="32"/><text x="60" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Left</text><rect x="96" y="54" width="60" height="32" stroke="var(--red)" stroke-width="2"/><text x="126" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Front</text><rect x="162" y="54" width="60" height="32"/><text x="192" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Right</text><rect x="228" y="54" width="60" height="32"/><text x="258" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Rear</text><rect x="96" y="94" width="60" height="32"/><text x="126" y="115" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Bottom</text>
+    <rect x="466" y="14" width="60" height="32"/><text x="496" y="35" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Bottom</text><rect x="400" y="54" width="60" height="32"/><text x="430" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Right</text><rect x="466" y="54" width="60" height="32" stroke="var(--red)" stroke-width="2"/><text x="496" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Front</text><rect x="532" y="54" width="60" height="32"/><text x="562" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Left</text><rect x="598" y="54" width="60" height="32"/><text x="628" y="75" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Rear</text><rect x="466" y="94" width="60" height="32"/><text x="496" y="115" stroke="none" fill="currentColor" text-anchor="middle" font-size="13">Top</text>
+    <circle cx="322" cy="70" r="14"/><circle cx="322" cy="70" r="7"/><path d="M344 63L372 56V84L344 77Z"/>
+    <path d="M682 63L710 56V84L682 77Z"/><circle cx="736" cy="70" r="14"/><circle cx="736" cy="70" r="7"/>
    </g>
    <g fill="currentColor" font-size="15" font-weight="600">
-    <text x="60" y="140">Third-angle</text><text x="450" y="140">First-angle (European, DIN)</text>
+    <text x="30" y="160">Third-angle (more intuitive)</text><text x="400" y="160">First-angle (European, DIN)</text>
    </g>
    <g fill="var(--muted)" font-size="13">
-    <text x="60" y="160">each view on the side you look from</text><text x="450" y="160">each view on the far side</text>
+    <text x="30" y="180">each view on the side you look from</text><text x="400" y="180">each view on the opposite side</text>
    </g>
   </svg>
   </div>
+  <figcaption>The full set of six views. Front in red; everything else is placed relative to it. Most objects need only two or three of these.</figcaption>
  </figure>
+ <h3>When one side view isn't enough</h3>
+ <div class="cols">
+  <p>If the object has features on both sides, add the second side view: in third-angle the left view goes to the left of the front view, at the same height, exactly like the right view on the other side. Same for the bottom (below the front view) and the rear (beside the right view). Draw only the views that show something new.</p>
+  <ul>
+   <li><strong>Drop hidden lines another view shows.</strong> In the right view, show only the right side; the left view takes care of the left. This removes most of the clutter.</li>
+   <li><strong>Partial view:</strong> if a side has just one feature, draw only that feature and end the view with a break line.</li>
+   <li><strong>View on an arrow:</strong> no room in the usual place? Put an arrow with a letter beside the front view, draw that view anywhere, and title it "View D".</li>
+   <li><strong>Maybe a section is enough,</strong> or a different front view: turning the object 90° can bring both interesting sides into the front and top views.</li>
+  </ul>
+ </div>
 </div></section>
 
 <section class="band alt" id="lines"><div class="wrap">
