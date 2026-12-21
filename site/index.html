@@ -257,13 +257,58 @@
    <h3>Which views you need</h3>
    <p>As few as fully describe the shape. A box needs three. A cylinder needs one view plus a Ø in front of the diameter: Ø20 says "round" so the end view adds nothing. A flat part (a gasket, a washer) needs one view and a thickness note. The bracelet needs one view plus a cross-section. Ask of each extra view: does it show anything the others don't?</p>
    <h3>The mitre line</h3>
-   <p>Depth appears in the top view as a vertical distance and in the side view as a horizontal one. Draw a 45° line between them; a projector from the top view goes right, hits the line and turns down into the side view. No measuring twice, no mismatch.</p>
+   <p>Depth runs <strong>up the page</strong> in the top view (front edge at the bottom) but <strong>across the page</strong> in the side view (front edge on the left). A 45° line turns one into the other: go right from the top view, hit the line, drop straight down. Because the line is at exactly 45°, 10 mm up becomes 10 mm across. See the figure below.</p>
+   <p>It's only a shortcut for measuring each depth twice, drawn as a light construction line and never part of the finished drawing.</p>
   </div>
   <div>
    <h3>Pick one layout and draw its symbol</h3>
    <p>There are two conventions for where the views go. <strong>Third-angle</strong> (used above): each view sits on the side you looked from, top view above, right view on the right. <strong>First-angle</strong>, used on European and DIN drawings: it's mirrored, top view below, the view from the left on the right.</p>
    <p>Use third-angle for your own drawings: you never have to flip anything in your head while you're still learning to see. Switch to first-angle if you start exchanging drawings with workshops in Europe. Either way, draw the symbol in the title block so a reader knows.</p>
   </div>
+ </div>
+ <div class="paper">
+ <figure style="margin:0">
+  <div class="scroll">
+  <svg viewBox="0 0 660 320" role="img" aria-label="Transferring depth from the top view to the side view with a 45-degree mitre line: a hole 10 mm from the front in the top view lands 10 mm from the front edge in the side view.">
+   <g stroke="var(--grid)" stroke-width="1" fill="none">
+    <path d="M240 50H400V210M240 170H280V210M240 125H325V210M240 155H295V210"/>
+    <path d="M60 170V210M240 170V210M135 155V210M165 155V210"/>
+   </g>
+   <path d="M260 190L420 30" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="6 3" fill="none"/>
+   <g fill="none" stroke="currentColor">
+    <rect x="60" y="50" width="180" height="120" stroke-width="2"/>
+    <circle cx="150" cy="140" r="15" stroke-width="2"/>
+    <path d="M36 140H174M150 118V162" stroke-width="1" stroke-dasharray="10 3 3 3"/>
+    <rect x="60" y="210" width="180" height="60" stroke-width="2"/>
+    <path d="M135 210V270M165 210V270" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <path d="M150 202V278" stroke-width="1" stroke-dasharray="10 3 3 3"/>
+    <rect x="280" y="210" width="120" height="60" stroke-width="2"/>
+    <path d="M295 210V270M325 210V270" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <path d="M310 202V296" stroke-width="1" stroke-dasharray="10 3 3 3"/>
+   </g>
+   <path d="M174 140H310V266" fill="none" stroke="var(--red)" stroke-width="2" marker-end="url(#ar)"/>
+   <g stroke="var(--red)" stroke-width="1" fill="none">
+    <path d="M40 170V140" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M36 170H56"/>
+    <path d="M280 274V296"/>
+    <path d="M280 292H310" marker-start="url(#ar)" marker-end="url(#ar)"/>
+   </g>
+   <g fill="var(--red)" font-size="14" font-weight="600">
+    <text transform="translate(34 155) rotate(-90)" text-anchor="middle">10</text>
+    <text x="295" y="312" text-anchor="middle">10</text>
+    <text x="196" y="132">1 go right</text>
+    <text x="318" y="132">2 turn at 45°</text>
+    <text x="318" y="190">3 drop down</text>
+   </g>
+   <g fill="var(--muted)" font-size="13">
+    <text x="60" y="40">Top view: depth runs up</text>
+    <text x="60" y="292">Front view</text>
+    <text x="410" y="228">Side view: depth</text><text x="410" y="246">runs across</text>
+    <text x="430" y="40">45° mitre line</text>
+   </g>
+  </svg>
+  </div>
+  <figcaption>The hole is 10 mm from the front. In the top view that's 10 mm up from the bottom edge; follow the red path and it lands 10 mm right of the side view's front edge, without measuring. The grey lines do the same for the back edge and both sides of the hole.</figcaption>
+ </figure>
  </div>
  <figure>
   <div class="scroll">
@@ -352,7 +397,8 @@
     <li><strong>Full section:</strong> cut all the way through. Replaces a view.</li>
     <li><strong>Cross-section:</strong> a slice across a long part, drawn beside the view and labelled A–A to match the cutting plane. Ideal for profiles: cords, rails, handles.</li>
     <li><strong>Broken-out section:</strong> "break away" a small patch with a wavy line to reveal just the interesting bit. Ideal for showing where something inside starts or ends.</li>
-    <li><strong>Detail view:</strong> circle a small area, label it (Detail B) and draw it bigger elsewhere at 2:1 or 5:1.</li>
+    <li><strong>Detail view:</strong> circle a small area, label it with one letter (Detail C) and draw it bigger elsewhere at 2:1 or 5:1.</li>
+    <li><strong>Letters name cuts:</strong> both ends of one cutting plane get the same letter, and its section view is titled with the pair. A second cut is B–B, a third C–C. Many people skip I, O and Q because they look like 1 and 0.</li>
    </ul>
   </div>
   <div>
@@ -365,6 +411,35 @@
     <li>Don't hatch empty space, and leave out hidden lines in a section: the section already shows the inside.</li>
    </ul>
   </div>
+ </div>
+<div class="paper">
+ <figure style="margin:0">
+  <div class="scroll">
+  <svg viewBox="0 0 660 300" role="img" aria-label="A shaft with a keyway and a cross-hole, cut in two places: section A–A through the keyway and section B–B through the hole.">
+   <g fill="none" stroke="currentColor">
+    <path d="M40 70H90V76H190V70H400V130H40Z" stroke-width="2"/>
+    <path d="M290 70V130M310 70V130" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <path d="M28 100H412M300 62V138" stroke-width="1" stroke-dasharray="12 3 3 3"/>
+    <path d="M140 52V148M300 52V148" stroke-width="1" stroke-dasharray="14 3 3 3"/>
+    <path d="M140 42V56M140 144V158M300 42V56M300 144V158" stroke-width="3"/>
+    <path d="M140 44H158" stroke-width="1.4" marker-end="url(#ak)"/><path d="M140 156H158" stroke-width="1.4" marker-end="url(#ak)"/>
+    <path d="M300 44H318" stroke-width="1.4" marker-end="url(#ak)"/><path d="M300 156H318" stroke-width="1.4" marker-end="url(#ak)"/>
+    <path d="M130 201.7V208H150V201.7A30 30 0 1 1 130 201.7Z" fill="url(#hA)" stroke-width="2"/>
+    <path d="M290 201.7A30 30 0 0 0 290 258.3ZM310 201.7A30 30 0 0 1 310 258.3Z" fill="url(#hA)" stroke-width="2"/>
+    <path d="M102 230H178M140 192V268M262 230H338M300 192V268" stroke-width="1" stroke-dasharray="10 3 3 3"/>
+   </g>
+   <g fill="currentColor" font-size="14" font-weight="600">
+    <text x="162" y="49">A</text><text x="162" y="161">A</text><text x="322" y="49">B</text><text x="322" y="161">B</text>
+   </g>
+   <g fill="var(--muted)" font-size="13">
+    <text x="140" y="288" text-anchor="middle">Section A–A</text><text x="300" y="288" text-anchor="middle">Section B–B</text>
+    <text x="440" y="90">Keyway and cross-hole need</text><text x="440" y="108">two different cuts, so two</text><text x="440" y="126">letters: A–A and B–B.</text>
+    <text x="440" y="200">Each section view is titled</text><text x="440" y="218">with the letters of its</text><text x="440" y="236">cutting plane.</text>
+   </g>
+  </svg>
+  </div>
+  <figcaption>One cut, one letter at both ends. A second cut gets the next letter.</figcaption>
+ </figure>
  </div>
 </div></section>
 
