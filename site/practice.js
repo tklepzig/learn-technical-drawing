@@ -42,7 +42,7 @@
   }
 
   function orthoSvg(model) {
-    const { w, d, h, views = ['top', 'front', 'side'], dims = [] } = model;
+    const { w, d, h, views = ['top', 'front', 'side'], dims = [], construction = false } = model;
     const scale = 2;
     const gap = 50;
     const margin = 40;
@@ -74,6 +74,41 @@
         + paths(hid, 'stroke-width="1.3" stroke-dasharray="5 3"')
         + paths(vis, 'stroke-width="2" stroke-linejoin="round"') + circles;
     };
+    // [position along axis, position across it] for every corner and circle edge of a view
+    const edgePoints = (view, axis) => {
+      const { vis = [], hid = [], circ = [] } = model[view];
+      const corners = [...vis, ...hid].flatMap(line =>
+        line.flatMap((value, index) => (index % 2 === 0 ? [[value, line[index + 1]]] : [])));
+      return [
+        ...corners.map(corner => [corner[axis], corner[1 - axis]]),
+        ...circ.flatMap(circle => [-1, 1].map(sign => [circle[axis] + sign * circle[2], circle[1 - axis]])),
+      ];
+    };
+    const sharedEdges = (from, to) => {
+      const reach = ({ view, axis, pick }, position) =>
+        pick(...edgePoints(view, axis).filter(([along]) => along === position).map(([, across]) => across));
+      const targets = new Set(edgePoints(to.view, to.axis).map(([along]) => along));
+      return [...new Set(edgePoints(from.view, from.axis).map(([along]) => along))]
+        .filter(position => targets.has(position))
+        .map(position => [position, reach(from, position), reach(to, position)]);
+    };
+    const drawConstruction = () => {
+      const widths = sharedEdges({ view: 'top', axis: 0, pick: Math.min }, { view: 'front', axis: 0, pick: Math.max })
+        .map(([across, topEnd, frontEnd]) => `M${map.top(across, topEnd).join(' ')}L${map.front(across, frontEnd).join(' ')}`);
+      const heights = sharedEdges({ view: 'front', axis: 1, pick: Math.max }, { view: 'side', axis: 1, pick: Math.min })
+        .map(([up, frontEnd, sideEnd]) => `M${map.front(frontEnd, up).join(' ')}L${map.side(sideEnd, up).join(' ')}`);
+      const depths = sharedEdges({ view: 'top', axis: 1, pick: Math.max }, { view: 'side', axis: 0, pick: Math.max })
+        .map(([depth, topEnd, sideEnd]) => {
+          const [sideX, sideY] = map.side(depth, sideEnd);
+          return `M${map.top(topEnd, depth).join(' ')}H${sideX}V${sideY}`;
+        });
+      const boxes = [['top', w, d], ['front', w, h], ['side', d, h]]
+        .map(([view, right, top]) => `${polyline(view, [0, 0, right, 0, right, top, 0, top])}Z`);
+      const mitreEnd = d * scale + 12;
+      return `<path d="${[...boxes, ...widths, ...heights, ...depths].join('')}" stroke="var(--muted)" stroke-width=".8"/>
+        <path d="M${sideLeft - gap} ${topBottom + gap}L${sideLeft + mitreEnd} ${topBottom - mitreEnd}" stroke="var(--red)" stroke-width="1.2" stroke-dasharray="6 3"/>
+        <text x="${sideLeft + d * scale}" y="${margin - 10}" text-anchor="end" font-size="13" fill="var(--red)" stroke="none">45° mitre line</text>`;
+    };
     const placeholder = view => {
       const sizes = { top: [w, d], front: [w, h], side: [d, h] }[view];
       const [x, y] = map[view](0, sizes[1]);
@@ -102,7 +137,8 @@
       return `<text x="${x}" y="${y + offset}">${text}</text>`;
     }).join('');
     const body = ['top', 'front', 'side'].map(view => views.includes(view) ? drawView(view) : placeholder(view)).join('');
-    return `<svg viewBox="0 0 ${width} ${height}" class="ortho" role="img" aria-label="Orthographic views: top, front and right side">
+    return `<svg viewBox="0 0 ${width} ${height}" class="ortho" role="img" aria-label="Orthographic views: top, front and right side${construction ? ', with projection lines and a 45-degree mitre line' : ''}">
+      <g fill="none">${construction ? drawConstruction() : ''}</g>
       <g fill="none" stroke="currentColor">${body}</g>
       <g stroke="var(--red)" stroke-width="1" fill="none">${dims.map(drawDim).join('')}</g>
       <g fill="var(--muted)" font-size="13">${viewLabels}</g></svg>`;

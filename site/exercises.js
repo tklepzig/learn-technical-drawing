@@ -29,9 +29,9 @@ const bushingEndView = `
     <path d="M220 110H420" stroke-width="1" stroke-dasharray="14 3 3 3"/>
     <path d="M320 14V206" stroke-width="1" stroke-dasharray="14 3 3 3"/>
     <path d="M320 4V18M320 202V216" stroke-width="3"/>
-    <path d="M320 6H300" stroke-width="1.4" marker-end="url(#ak)"/><path d="M320 214H300" stroke-width="1.4" marker-end="url(#ak)"/>
+    <path d="M320 6H340" stroke-width="1.4" marker-end="url(#ak)"/><path d="M320 214H340" stroke-width="1.4" marker-end="url(#ak)"/>
   </g>
-  <g fill="currentColor" font-size="14" font-weight="600"><text x="284" y="12">A</text><text x="284" y="222">A</text></g>`;
+  <g fill="currentColor" font-size="14" font-weight="600"><text x="346" y="12">A</text><text x="346" y="222">A</text></g>`;
 
 const bushingTask = `<svg viewBox="0 0 440 250" role="img" aria-label="A flanged bushing drawn with hidden lines for the bore, next to its end view with cutting plane A–A.">
   ${bushingOutline}
@@ -156,7 +156,7 @@ const exercises = [
       ],
       front: [30, 0, 10],
     } },
-    solution: { kind: 'ortho', model: stepBlock },
+    solution: { kind: 'ortho', model: { ...stepBlock, construction: true } },
     steps: [
       'Light bounding rectangles: front 60 × 40, top 60 × 40 above it, side 40 × 40 to its right.',
       'The step first appears as a line in the front view at height 20. Project it across to the side view.',
@@ -181,7 +181,7 @@ const exercises = [
       front: [30, 0, 8],
     } },
     solution: { kind: 'ortho', model: {
-      w: 60, d: 40, h: 20,
+      w: 60, d: 40, h: 20, construction: true,
       front: { vis: [[0, 0, 60, 0, 60, 20, 0, 20, 0, 0]], hid: [[20, 0, 20, 20], [40, 0, 40, 20]], ctr: [[30, -4, 30, 24]] },
       top: { vis: [[0, 0, 60, 0, 60, 40, 0, 40, 0, 0]], circ: [[30, 20, 10]], ctr: [[16, 20, 44, 20], [30, 6, 30, 34]] },
       side: { vis: [[0, 0, 40, 0, 40, 20, 0, 20, 0, 0]], hid: [[10, 0, 10, 20], [30, 0, 30, 20]], ctr: [[20, -4, 20, 24]] },
@@ -212,7 +212,7 @@ const exercises = [
       front: [30, 0, 8],
     } },
     solution: { kind: 'ortho', model: {
-      w: 60, d: 40, h: 30,
+      w: 60, d: 40, h: 30, construction: true,
       front: { vis: [[0, 0, 60, 0, 60, 30, 40, 30, 40, 15, 20, 15, 20, 30, 0, 30, 0, 0]], ctr: [[30, -4, 30, 34]] },
       top: { vis: [[0, 0, 60, 0, 60, 40, 0, 40, 0, 0], [20, 0, 20, 40], [40, 0, 40, 40]], ctr: [[30, -4, 30, 44]] },
       side: { vis: [[0, 0, 40, 0, 40, 30, 0, 30, 0, 0]], hid: [[0, 15, 40, 15]] },
@@ -230,7 +230,7 @@ const exercises = [
     meta: 'Given front and top · draw the side view',
     intro: 'No picture this time: only two views. Work out the shape from them and draw the right side view. The solution also shows the object.',
     task: { kind: 'ortho', model: { ...chamferBlock, views: ['top', 'front'] } },
-    solution: { kind: 'both', ortho: chamferBlock, iso: {
+    solution: { kind: 'both', ortho: { ...chamferBlock, construction: true }, iso: {
       faces: [
         { p: [[0, 0, 0], [60, 0, 0], [60, 0, 15], [0, 0, 15]], s: 'f' },
         { p: [[0, 0, 15], [60, 0, 15], [60, 15, 30], [0, 15, 30]], s: 't' },
