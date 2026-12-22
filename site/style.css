@@ -119,6 +119,8 @@ nav a.out{color:var(--red)}
 .solution figcaption{color:var(--red)}
 .figures svg{width:100%;height:auto;max-height:460px;min-width:0}
 .figures svg.sheet{max-height:360px}
+.figures svg.wide{min-width:620px;max-height:620px}
+.solution:has(.wide){grid-column:1/-1}
 .pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:center}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 32px;margin-top:12px}
 .notes h3{margin-top:1em}
@@ -147,7 +149,7 @@ nav a.out{color:var(--red)}
  .practice .topbar .menu{display:none}
  .layout{display:block}
  .content{padding:8pt 0}
- .figures svg{max-height:120mm}
+ .figures svg,.figures svg.wide{max-height:120mm}
  .figures.with-solution{grid-template-columns:1fr 1fr}
  .notes{grid-template-columns:1fr 1fr 1fr;gap:4pt 14pt}
  .notes h3{font-size:12pt}
