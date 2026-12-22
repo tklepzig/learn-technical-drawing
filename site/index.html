@@ -6,6 +6,7 @@
 <title>Technical drawing on paper</title>
 <meta name="description" content="A beginner's guide to technical drawing of real objects on paper, with practice exercises and a printable cheat sheet.">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body>
 
@@ -471,7 +472,7 @@
  <div class="paper">
  <figure style="margin:0">
   <div class="scroll">
-  <svg viewBox="0 0 760 260" role="img" aria-label="A digital caliper with its four measuring functions labelled: outside jaws, inside jaws, depth rod and step faces.">
+  <svg viewBox="0 0 760 260" role="img" aria-label="A vernier caliper with its four measuring functions labelled: outside jaws, inside jaws, depth rod and step faces.">
    <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
     <rect x="120" y="135" width="110" height="60" fill="url(#hA)" stroke-width="1.2"/>
     <rect x="90" y="70" width="620" height="28" rx="3" fill="var(--f1)"/>
@@ -481,13 +482,12 @@
     <path d="M230 56H360V112H230Z" fill="var(--f2)"/>
     <path d="M230 112H270L246 180L238 230L230 222Z" fill="var(--f2)"/>
     <path d="M230 56H248L236 16L230 22Z" fill="var(--f2)"/>
-    <rect x="254" y="72" width="82" height="24" rx="2" fill="var(--bg)" stroke-width="1.2"/>
+    <path d="M236 98V72H349V98Z" fill="var(--f1)" stroke-width="1.2"/>
     <rect x="710" y="80" width="40" height="6" fill="var(--f2)" stroke-width="1.2"/>
    </g>
    <g stroke="currentColor" stroke-width="1">
-    <path d="M380 70V78M400 70V76M420 70V78M440 70V76M460 70V78M480 70V76M500 70V78M520 70V76M540 70V78M560 70V76M580 70V78M600 70V76M620 70V78M640 70V76M660 70V78M680 70V76"/>
+    <path d="M130 98V86M135 98V92M140 98V92M145 98V92M150 98V92M155 98V89M160 98V92M165 98V92M170 98V92M175 98V92M180 98V86M185 98V92M190 98V92M195 98V92M200 98V92M205 98V89M210 98V92M215 98V92M220 98V92M225 98V92M240 98V92M245 98V92M250 98V92M255 98V89M260 98V92M265 98V92M270 98V92M275 98V92M280 98V86M285 98V92M290 98V92M295 98V92M300 98V92M305 98V89M310 98V92M315 98V92M320 98V92M325 98V92M330 98V86M335 98V92M340 98V92M345 98V92M365 98V92M370 98V92M375 98V92M380 98V86M385 98V92M390 98V92M395 98V92M400 98V92M405 98V89M410 98V92M415 98V92M420 98V92M425 98V92M430 98V86M435 98V92M440 98V92M445 98V92M450 98V92M455 98V89M460 98V92M465 98V92M470 98V92M475 98V92M480 98V86M485 98V92M490 98V92M495 98V92M500 98V92M505 98V89M510 98V92M515 98V92M520 98V92M525 98V92M530 98V86M535 98V92M540 98V92M545 98V92M550 98V92M555 98V89M560 98V92M565 98V92M570 98V92M575 98V92M580 98V86M585 98V92M590 98V92M595 98V92M600 98V92M605 98V89M610 98V92M615 98V92M620 98V92M625 98V92M630 98V86M635 98V92M640 98V92M645 98V92M650 98V92M655 98V89M660 98V92M665 98V92M670 98V92M675 98V92M680 98V86M685 98V92M690 98V92M240 98V107M249.5 98V104M259 98V104M268.5 98V104M278 98V104M287.5 98V107M297 98V104M306.5 98V104M316 98V104M325.5 98V104M335 98V107"/>
    </g>
-   <text x="295" y="90" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">22.00</text>
    <g stroke="var(--red)" stroke-width="1" fill="none">
     <path d="M175 210L175 240H300"/><path d="M118 30L160 30L380 30"/><path d="M745 90V128"/><path d="M175 60L175 48H420"/>
    </g>
@@ -498,12 +498,47 @@
     <text x="426" y="52"><tspan font-weight="600">Step</tspan> — the end faces, for shoulder heights</text>
     <text x="738" y="140" text-anchor="end"><tspan font-weight="600">Depth rod</tspan> — depth of holes and pockets</text>
    </g>
-   <text x="738" y="162" text-anchor="end" font-size="13" fill="var(--muted)">Close the jaws and press zero before every session.</text>
+   <text x="738" y="162" text-anchor="end" font-size="13" fill="var(--muted)">Close the jaws and check that the zero lines meet before every session.</text>
   </svg>
   </div>
-  <figcaption>A cheap digital caliper (150 mm) does four jobs and is the best measuring tool to own. A steel ruler and a strip of paper cover the rest.</figcaption>
+  <figcaption>A vernier caliper (150 mm) does four jobs and is the best measuring tool to own. It has no battery and no display: you read two scales. A steel ruler and a strip of paper cover the rest.</figcaption>
  </figure>
  </div>
+ <h3>Reading the vernier</h3>
+ <div class="paper">
+ <figure style="margin:0">
+  <div class="scroll">
+  <svg viewBox="0 0 760 220" role="img" aria-label="An enlarged vernier scale reading 22.35 mm: the vernier zero sits just past 22 on the main scale, and the vernier line for 0.35 is the one that lines up with a main scale line.">
+   <g stroke="currentColor" stroke-width="1.6">
+    <rect x="20" y="38" width="720" height="62" fill="var(--f1)"/>
+    <rect x="62" y="100" width="640" height="50" fill="var(--f2)"/>
+   </g>
+   <path d="M50 100V66M65 100V81M80 100V81M95 100V81M110 100V81M125 100V73M140 100V81M155 100V81M170 100V81M185 100V81M200 100V66M215 100V81M230 100V81M245 100V81M260 100V81M275 100V73M290 100V81M305 100V81M320 100V81M335 100V81M350 100V66M365 100V81M380 100V81M395 100V81M410 100V81M425 100V73M440 100V81M455 100V81M470 100V81M485 100V81M500 100V66M515 100V81M530 100V81M545 100V81M560 100V81M575 100V73M590 100V81M605 100V81M620 100V81M635 100V81M650 100V66M665 100V81M680 100V81M695 100V81M710 100V81M85.25 100V124M114.5 100V116M143.75 100V124M173 100V116M202.25 100V124M231.5 100V116M260.75 100V124M290 100V116M319.25 100V124M348.5 100V116M377.75 100V124M407 100V116M436.25 100V124M465.5 100V116M494.75 100V124M524 100V116M553.25 100V124M582.5 100V116M611.75 100V124M641 100V116M670.25 100V124" stroke="currentColor" stroke-width="1.2" fill="none"/>
+   <g font-size="14" text-anchor="middle" fill="currentColor"><text x="50" y="58">20</text><text x="200" y="58">30</text><text x="350" y="58">40</text><text x="500" y="58">50</text><text x="650" y="58">60</text><text x="85.25" y="141">0</text><text x="143.75" y="141">1</text><text x="202.25" y="141">2</text><text x="260.75" y="141">3</text><text x="319.25" y="141">4</text><text x="377.75" y="141">5</text><text x="436.25" y="141">6</text><text x="494.75" y="141">7</text><text x="553.25" y="141">8</text><text x="611.75" y="141">9</text><text x="670.25" y="141">10</text></g>
+   <g stroke="var(--red)" stroke-width="2.4" fill="none">
+    <path d="M80 100V81"/><path d="M290 81V116"/>
+   </g>
+   <g stroke="var(--red)" stroke-width="1" fill="none">
+    <path d="M80 78V26"/><path d="M290 119V176"/>
+   </g>
+   <g font-size="14" fill="currentColor">
+    <text x="80" y="20"><tspan font-weight="600">1. Whole millimetres:</tspan> last main line before the vernier's 0 → 22</text>
+    <text x="290" y="192"><tspan font-weight="600">2. Fraction:</tspan> the vernier line that meets a main line → 0.35</text>
+    <text x="290" y="212"><tspan font-weight="600">3. Add:</tspan> 22 + 0.35 = 22.35 mm</text>
+   </g>
+  </svg>
+  </div>
+  <figcaption>The vernier's numbers are tenths of a millimetre; on this one each small step is 0.05 mm, so the line between 3 and 4 means 0.35. The step size is usually engraved on the slider: 0.1, 0.05 or 0.02 mm.</figcaption>
+ </figure>
+ </div>
+ <ul>
+  <li><strong>Check zero first.</strong> Wipe the jaws, close them and see whether both zero lines meet. If they read 0.1 mm when closed, subtract 0.1 from every measurement.</li>
+  <li><strong>Read from the 0 line,</strong> not from the edge of the slider.</li>
+  <li><strong>Look straight at the scale.</strong> From an angle, the wrong line seems to match. If two neighbouring lines match equally well, take either.</li>
+  <li><strong>Lock before you lift.</strong> Tighten the small screw, if yours has one, then take the caliper off and read it in good light.</li>
+  <li><strong>Mind the units.</strong> If there is an inch scale too, use only the pair marked mm. Some main scales are numbered in centimetres: 2 then means 20 mm.</li>
+  <li><strong>A dial instead of a vernier?</strong> Read the whole millimetres on the beam and add what the needle shows.</li>
+ </ul>
  <div class="cols">
   <div>
    <h3>Rules</h3>
@@ -512,7 +547,7 @@
     <li><strong>Pick one datum</strong> (an edge, a face, a centre line) and measure every position from it. Feature-to-feature chains add up their errors; three 0.5 mm slips become 1.5 mm.</li>
     <li><strong>Write each number on the sketch, right where it belongs,</strong> the moment you measure it. Never in a separate list.</li>
     <li><strong>Measure twice,</strong> the second time from the other side.</li>
-    <li><strong>Round to what matters.</strong> The caliper shows 0.01 mm; a woven cord deserves 0.5 mm. Write ≈ when it's soft or uncertain.</li>
+    <li><strong>Round to what matters.</strong> A vernier caliper reads to 0.05 mm or so; a woven cord deserves 0.5 mm. Write ≈ when it's soft or uncertain.</li>
     <li><strong>Diameters, not radii:</strong> rock the caliper across a round part and take the largest reading. Measure in two directions; if they differ, it isn't round.</li>
    </ul>
   </div>
@@ -610,7 +645,7 @@
     <li><strong>Eraser:</strong> a pen-style stick eraser for small corrections.</li>
     <li><strong>Ruler:</strong> 30 cm, plus a 45° set square for hatching and mitre lines.</li>
     <li><strong>Circle template:</strong> cheap, faster and cleaner than a compass for holes.</li>
-    <li><strong>Digital caliper:</strong> 150 mm. The one purchase that really matters.</li>
+    <li><strong>Vernier caliper:</strong> 150 mm, metric. The one purchase that really matters.</li>
     <li><strong>Optional:</strong> 0.5 and 0.25 fineliners to ink a finished drawing, which also photographs much better if you want to digitise it later.</li>
    </ul>
   </div>

@@ -283,13 +283,13 @@ const exercises = [
     intro: 'Measure the same things in two ways and see how far apart the results are. This tells you how much to trust your numbers.',
     task: null,
     steps: [
-      'Zero the caliper. Measure a coin’s diameter three times, turning it each time.',
+      'Close the caliper and check that the zero lines meet; note any offset. Measure a coin’s diameter three times, turning it each time.',
       'Measure the width of a book with the ruler, then with the caliper.',
       'Wrap a paper strip round a mug, mark the overlap, measure it: diameter = length ÷ 3.14. Compare with the caliper.',
       'Wrap a cord ten times round a pencil, measure all ten, divide by ten. Compare with one gentle caliper reading.',
       'Write every result down next to each other.',
     ],
-    tips: ['Readings that differ tell you about the method, not just the object.', 'For soft things, many-turns-divided is far more reliable than one squeeze.'],
+    tips: ['Whole millimetres before the vernier’s 0, then the vernier line that meets a main line. The guide shows how.', 'Readings that differ tell you about the method, not just the object.', 'For soft things, many-turns-divided is far more reliable than one squeeze.'],
     check: ['Repeated caliper readings agree within 0.1 mm.', 'Paper strip and caliper agree within about 1 mm.', 'You know which method you trust for soft objects.'],
   },
   {
