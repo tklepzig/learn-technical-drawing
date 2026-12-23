@@ -169,7 +169,7 @@ const exercises = [
   },
   {
     id: 5, level: 1, title: 'Plate with a hole', minutes: 20,
-    meta: 'Three views · 60 × 40 × 20 · through-hole Ø20 in the middle',
+    meta: 'Three views · 60 wide, 40 deep, 20 tall · through-hole Ø20 in the middle',
     intro: 'The hole goes all the way through. You only see it from above; in the other views it is hidden.',
     task: { kind: 'iso', model: {
       faces: [
@@ -198,7 +198,7 @@ const exercises = [
   },
   {
     id: 6, level: 1, title: 'Slotted block', minutes: 25,
-    meta: 'Three views · 60 × 40 × 30 · slot 20 wide, 15 deep, front to back',
+    meta: 'Three views · 60 wide, 40 deep, 30 tall · slot 20 wide, cut 15 down from the top, front to back',
     intro: 'A slot is cut down from the top, through the whole depth. Think about which view sees the slot’s floor and which one doesn’t.',
     task: { kind: 'iso', model: {
       faces: [
